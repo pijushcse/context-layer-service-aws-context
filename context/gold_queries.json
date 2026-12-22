@@ -1,0 +1,34 @@
+[
+  {
+    "question": "How many delivered orders were placed in October 2026?",
+    "sql": "SELECT COUNT(*) FROM orders WHERE ord_status='DELIVERED' AND ord_dt BETWEEN DATE '2026-10-01' AND DATE '2026-10-31'"
+  },
+  {
+    "question": "What is net revenue by region for 2026?",
+    "sql": "SELECT c.rgn_cd, SUM(o.gross_amt)-SUM(o.disc_amt)-COALESCE(SUM(r.refund_amt),0) AS net_revenue FROM orders o JOIN customers c ON o.cust_id=c.cust_id LEFT JOIN returns r ON r.ord_id=o.ord_id WHERE o.ord_status IN ('DELIVERED','SHIPPED','RETURNED') AND year(CAST(o.ord_dt AS DATE))=2026 GROUP BY c.rgn_cd"
+  },
+  {
+    "question": "What is the return rate by region?",
+    "sql": "SELECT c.rgn_cd, CAST(SUM(CASE WHEN o.ord_status='RETURNED' THEN 1 ELSE 0 END) AS DOUBLE)/COUNT(*) AS return_rate FROM orders o JOIN customers c ON o.cust_id=c.cust_id WHERE o.ord_status IN ('DELIVERED','RETURNED') GROUP BY c.rgn_cd"
+  },
+  {
+    "question": "Who are our high-value customers?",
+    "sql": "SELECT o.cust_id, SUM(o.gross_amt)-SUM(o.disc_amt)-COALESCE(SUM(r.refund_amt),0) AS net_rev FROM orders o LEFT JOIN returns r ON r.ord_id=o.ord_id WHERE o.ord_status IN ('DELIVERED','SHIPPED','RETURNED') AND CAST(o.ord_dt AS DATE)>=date_add('day',-365,DATE '2026-11-30') GROUP BY o.cust_id HAVING SUM(o.gross_amt)-SUM(o.disc_amt)-COALESCE(SUM(r.refund_amt),0)>2000"
+  },
+  {
+    "question": "What are the top return reasons?",
+    "sql": "SELECT rtn_reason_cd, COUNT(*) n FROM returns GROUP BY rtn_reason_cd ORDER BY n DESC"
+  },
+  {
+    "question": "Which categories sell the most units?",
+    "sql": "SELECT p.category, SUM(i.qty) units FROM order_items i JOIN products p ON p.prod_id=i.prod_id GROUP BY p.category ORDER BY units DESC"
+  },
+  {
+    "question": "Marketing spend by channel and month",
+    "sql": "SELECT spend_month, mkt_channel, SUM(spend_usd) FROM marketing_spend GROUP BY 1,2"
+  },
+  {
+    "question": "How many customers are flagged as churned?",
+    "sql": "SELECT COUNT(*) FROM customers WHERE churn_flg=1"
+  }
+]

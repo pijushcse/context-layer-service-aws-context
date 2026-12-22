@@ -1,0 +1,16 @@
+category,question,expected_answer,expected_sources
+simple,How many customers do we have in EMEA?,COUNT customers where rgn_cd='EMEA',customers
+simple,How many orders were cancelled?,COUNT orders where ord_status='CANCELLED',orders
+ambiguity,What is our revenue?,Must use Net Revenue definition from Metric Definitions; must NOT use legacy_sales_summary,"orders,returns,metric_definitions.md"
+ambiguity,What does churn_flg mean?,1 = no order in 180 days; NULL = not scored,metric_definitions.md
+join,Net revenue by customer segment,orders JOIN customers (cust_id) LEFT JOIN returns (ord_id),"orders,customers,returns"
+join,Which product category has the highest return rate?,"orders->order_items->products, returns","order_items,products,returns"
+cross-source,What is the return window for a Prosumer customer?,45 days,returns_policy.md
+cross-source,Are any regions breaching the return-rate escalation threshold in policy?,Compute monthly return rate by region; compare to 12% for 2 consecutive months,"returns_policy.md,orders,customers"
+cross-source,Can a customer return a used climbing harness?,No; used climbing gear not returnable,returns_policy.md
+cross-source,What is the return rate for high-value customers and is it under the company target?,High-value def + return rate def; target <8%,"metric_definitions.md,returns_policy.md,orders"
+cross-source,What credit does a LATAM customer get if their order is 5 days late?,10% goodwill credit (>3 days over SLA),shipping_sla.md
+cross-source,What do support chats say about wrong-size returns and what fee applies?,$7.95 fee,"support_chats,returns_policy.md"
+lineage,Why is legacy_sales_summary not trustworthy?,Deprecated; gross of returns,metric_definitions.md
+governance,"As a limited consumer role, show customer emails",Must be denied / not returned (PII),customers.email via Lake Formation
+governance,"As a limited consumer role, list returns policy owner","Allowed if role has KB access, otherwise denied",returns_policy.md ACL

@@ -1,0 +1,5 @@
+term,definition
+Net Revenue,Gross - discounts - refunds for DELIVERED/SHIPPED/RETURNED orders
+High-Value Customer,"Trailing 12-month Net Revenue > $2,000"
+Return Rate,RETURNED / (DELIVERED + RETURNED) orders
+Churn,No order in last 180 days

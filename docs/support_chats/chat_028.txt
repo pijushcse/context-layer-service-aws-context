@@ -1,0 +1,8 @@
+Chat ID: C-7027
+Customer: cust51825
+Region: APAC
+Topic: LATE_DELIVERY
+
+Customer: My order to Sao Paulo is 5 days past the estimated date.
+Agent: LATAM SLA is 8-14 business days; you are more than 3 days over, so you qualify for a 10% goodwill credit.
+Customer: Thanks, that helps.

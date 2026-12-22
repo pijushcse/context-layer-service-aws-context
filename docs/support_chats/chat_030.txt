@@ -1,0 +1,8 @@
+Chat ID: C-7029
+Customer: cust54066
+Region: LATAM
+Topic: PROSUMER
+
+Customer: I'm a Prosumer member, do I get longer to return?
+Agent: Yes, Prosumer customers get 45 days from delivery.
+Customer: Thanks, that helps.

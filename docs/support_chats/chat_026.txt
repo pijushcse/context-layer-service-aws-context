@@ -1,0 +1,8 @@
+Chat ID: C-7025
+Customer: cust51835
+Region: NA-East
+Topic: WRONG_SIZE
+
+Customer: I ordered the trail runners and they run a full size small. Can I exchange?
+Agent: Sorry about that. You are within the 30-day window, so I can start a return. A $7.95 return shipping fee applies for size issues.
+Customer: Thanks, that helps.

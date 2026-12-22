@@ -1,0 +1,8 @@
+table,column,description
+northpeakcustomers,churn_flg,1=no order in 180 days; NULL=not scored
+northpeakcustomers,rgn_cd,Sales region code
+northpeakcustomers,cust_seg,Consumer/Prosumer/Wholesale
+northpeakorders,ord_status,DELIVERED/SHIPPED/CANCELLED/RETURNED
+northpeakorders,gross_amt,Pre-discount order total USD
+northpeakreturns,refund_amt,Amount refunded USD
+northpeaklegacy_sales_summary,revenue,DEPRECATED gross revenue - do not use

@@ -1,0 +1,8 @@
+Chat ID: C-7016
+Customer: cust53046
+Region: NA-East
+Topic: DEFECTIVE
+
+Customer: The zipper on my tent broke after one trip.
+Agent: I'm sorry. Defective items get free return shipping and a full refund. I've emailed a prepaid label.
+Customer: Thanks, that helps.

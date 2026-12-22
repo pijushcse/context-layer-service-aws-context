@@ -1,0 +1,8 @@
+Chat ID: C-7023
+Customer: cust53832
+Region: NA-West
+Topic: CHANGED_MIND
+
+Customer: I want to return a used harness, I changed my mind.
+Agent: Unfortunately used climbing gear is not returnable under our policy v4.2.
+Customer: Thanks, that helps.
